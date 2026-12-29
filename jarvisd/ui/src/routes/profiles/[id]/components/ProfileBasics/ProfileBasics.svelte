@@ -23,6 +23,7 @@
     onedit,
     ring = "",
     previewAvailable = false,
+    ledEnabled = true,
     onlight = () => {},
   } = $props();
   let ringColor = $state(untrack(() => ring || ""));
@@ -32,7 +33,7 @@
       ringColor = next;
       onlight({ listening: next, thinking: next, speaking: next });
     }
-    if (show && previewAvailable) {
+    if (show && previewAvailable && ledEnabled) {
       void api("POST", "/api/leds/preview", { mode: "listening", color: next }).catch(() => {});
     }
   }
@@ -147,6 +148,9 @@
     </div>
     <div class="f">
       <label for="p-color">Цвет {@html tip("Цвет значка в списке и кольца колонки, когда этот ассистент слушает и отвечает. Нажмите цвет — колонка покажет его на 3 секунды.")}</label>
+      {#if !ledEnabled}
+        <small>Подсветка во время разговора выключена, поэтому кольцо не загорится. Включите её в <a class="lnk" href="/speaker#light">настройках колонки → Подсветка</a>.</small>
+      {:else}
       <div class="ctl colors" id="p-color" role="group" aria-label="Цвет ассистента">
         {#each colors as [color, hex] (color)}
           <button class={"av c" + color} class:on={draft.color === color && (!ringColor || ringColor === hex)} data-c={color} type="button"
@@ -159,6 +163,7 @@
             onchange={(event) => chooseRing(event.currentTarget.value, true)}>
         </label>
       </div>
+      {/if}
     </div>
     <div class="f">
       <label for="p-prompt">Характер {@html tip("Системный промпт: кто такой Джарвис и как он общается. Характеры редактируются в разделе «Характеры».")}</label>
