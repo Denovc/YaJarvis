@@ -148,9 +148,6 @@
     </div>
     <div class="f">
       <label for="p-color">Цвет {@html tip("Цвет значка в списке и кольца колонки, когда этот ассистент слушает и отвечает. Нажмите цвет — колонка покажет его на 3 секунды.")}</label>
-      {#if !ledEnabled}
-        <small>Подсветка во время разговора выключена, поэтому кольцо не загорится. Включите её в <a class="lnk" href="/speaker#light">настройках колонки → Подсветка</a>.</small>
-      {:else}
       <div class="ctl colors" id="p-color" role="group" aria-label="Цвет ассистента">
         {#each colors as [color, hex] (color)}
           <button class={"av c" + color} class:on={draft.color === color && (!ringColor || ringColor === hex)} data-c={color} type="button"
@@ -163,6 +160,8 @@
             onchange={(event) => chooseRing(event.currentTarget.value, true)}>
         </label>
       </div>
+      {#if previewAvailable && !ledEnabled}
+        <small>Подсветка во время разговора выключена, поэтому кольцо не загорится (цвет значка в списке сохранится). Включите её в <a class="lnk" href="/speaker#light">настройках колонки → Подсветка</a>.</small>
       {/if}
     </div>
     <div class="f">

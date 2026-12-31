@@ -803,11 +803,12 @@ def check_reports_0118(browser, width):
     def profile_color_uses_global_switch():
         fixture.settings["led"]["enabled"] = False
         page.goto(ORIGIN + "/profiles/demo")
-        expect(page.locator("#p-color")).to_have_count(0)
+        expect(page.locator("#p-color")).to_be_visible()
         expect(page.get_by_text("Подсветка во время разговора выключена", exact=False)).to_be_visible()
         fixture.settings["led"]["enabled"] = True
         page.goto(ORIGIN + "/profiles/demo")
         expect(page.locator("#p-color")).to_be_visible()
+        expect(page.get_by_text("Подсветка во время разговора выключена", exact=False)).to_have_count(0)
 
     page.close()
     assert not failed, (width, failed)
